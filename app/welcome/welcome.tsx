@@ -3,7 +3,10 @@ import { useSearchParams } from "react-router";
 
 // ---- Edit this data for your cohort ----
 const VERSION = "v2";
-const COHORT = { name: "2026 cohort 2", location: "Lagos Training Centre" };
+const COHORT = {
+  name: "2026 cohort 2 Group 1",
+  location: "Lagos Training Centre",
+};
 const CURRENT_WEEK = 2;
 const MODULES: string[] = [
   "Project Management",
@@ -26,23 +29,81 @@ type Trainee = {
 };
 
 const TRAINEES: Trainee[] = [
-  { id: 1, name: "Hafsah Akinola", track: "Retail Banking", done: 5, att: 96, last: "Submitted Credit basics quiz", when: "Today" },
-  { id: 2, name: "Zion Sokoya", track: "Digital Banking", done: 6, att: 100, last: "Led the digital channels workshop", when: "Today" },
-  { id: 3, name: "Adebisi Muhammad Adeniyi", track: "UI/UX", done: 4, att: 88, last: "Completed KYC and compliance module", when: "Yesterday" },
-  { id: 4, name: "Oluwadamisola Adedeji", track: "Credit and Risk", done: 3, att: 72, last: "Attended customer service role-play", when: "2 days ago" },
-  { id: 5, name: "Ismail Abdulsalam", track: "Retail Banking", done: 5, att: 94, last: "Scored 92% on account operations test", when: "Yesterday" },
-  { id: 6, name: "Abdulsalam Muhammad Abba", track: "Credit and Risk", done: 4, att: 90, last: "Submitted loan case study", when: "Today" },
-  { id: 7, name: "ojochonu Egene", track: "Digital Banking", done: 6, att: 98, last: "Finished fraud awareness course", when: "Today" },
-  { id: 8, name: "Olatunji Victor", track: "Compliance", done: 2, att: 65, last: "Missed Tuesday session, makeup booked", when: "3 days ago" },
-  { id: 9, name: "Aghanukwu Janice chiwendu", track: "Retail Banking", done: 4, att: 92, last: "Posted capstone proposal draft", when: "Yesterday" },
-  { id: 10, name: "Soronnadi Cynthia", track: "Digital Banking", done: 5, att: 85, last: "Joined mobile banking lab", when: "2 days ago" },
+  {
+    id: 1,
+    name: "Nnamani Daniel Tochukwu",
+    track: "Retail Banking",
+    done: 5,
+    att: 96,
+    last: "Submitted Credit basics quiz",
+    when: "Today",
+  },
+  {
+    id: 2,
+    name: "Sokoya Zion Enitan",
+    track: "Digital Banking",
+    done: 6,
+    att: 100,
+    last: "Led the digital channels workshop",
+    when: "Today",
+  },
+  {
+    id: 3,
+    name: "Adefehinti Michael",
+    track: "UI/UX",
+    done: 4,
+    att: 88,
+    last: "Completed KYC and compliance module",
+    when: "Yesterday",
+  },
+  {
+    id: 4,
+    name: "Egwo George Ibor",
+    track: "Credit and Risk",
+    done: 3,
+    att: 72,
+    last: "Attended customer service role-play",
+    when: "2 days ago",
+  },
+  {
+    id: 5,
+    name: "Ajayi Oluwatosin Oluwapamilerin",
+    track: "Retail Banking",
+    done: 5,
+    att: 94,
+    last: "Scored 92% on account operations test",
+    when: "Yesterday",
+  },
+  {
+    id: 6,
+    name: "Ejiwale David Praise",
+    track: "Credit and Risk",
+    done: 4,
+    att: 90,
+    last: "Submitted loan case study",
+    when: "Today",
+  },
+  {
+    id: 7,
+    name: "Aghaukwu Janice chiwendu",
+    track: "Retail Banking",
+    done: 4,
+    att: 92,
+    last: "Posted capstone proposal draft",
+    when: "Yesterday",
+  },
 ];
 // -----------------------------------------
 
 type SortKey = "name" | "prog" | "att";
 
 const ALL = "All tracks";
-const RECENCY: Record<Trainee["when"], number> = { Today: 0, Yesterday: 1, "2 days ago": 2, "3 days ago": 3 };
+const RECENCY: Record<Trainee["when"], number> = {
+  Today: 0,
+  Yesterday: 1,
+  "2 days ago": 2,
+  "3 days ago": 3,
+};
 const SORTERS: Record<SortKey, (a: Trainee, b: Trainee) => number> = {
   name: (a, b) => a.name.localeCompare(b.name),
   prog: (a, b) => b.done - a.done,
@@ -50,14 +111,22 @@ const SORTERS: Record<SortKey, (a: Trainee, b: Trainee) => number> = {
 };
 
 const pctOf = (t: Trainee) => Math.round((t.done / MODULES.length) * 100);
-const initials = (n: string) => n.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+const initials = (n: string) =>
+  n
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 function WeekTimeline() {
   return (
     <div
       className="ub-track"
       aria-label="Bootcamp weeks"
-      style={{ gridTemplateColumns: `repeat(${MODULES.length}, minmax(112px, 1fr))` }}
+      style={{
+        gridTemplateColumns: `repeat(${MODULES.length}, minmax(112px, 1fr))`,
+      }}
     >
       {MODULES.map((m, i) => {
         const w = i + 1;
@@ -97,7 +166,15 @@ function Stats() {
   );
 }
 
-function TraineeRow({ t, open, onToggle }: { t: Trainee; open: boolean; onToggle: () => void }) {
+function TraineeRow({
+  t,
+  open,
+  onToggle,
+}: {
+  t: Trainee;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const p = pctOf(t);
   return (
     <div className={`ub-row ${open ? "open" : ""}`}>
@@ -113,10 +190,16 @@ function TraineeRow({ t, open, onToggle }: { t: Trainee; open: boolean; onToggle
         <span className="ub-tk">{t.track}</span>
         <span className={`ub-att ${t.att < 80 ? "low" : ""}`}>{t.att}%</span>
         <span className="ub-prog">
-          <div className="ub-bar"><i style={{ width: `${p}%` }} /></div>
-          <div className="ub-pct">{p}% · {t.done} of {MODULES.length} modules</div>
+          <div className="ub-bar">
+            <i style={{ width: `${p}%` }} />
+          </div>
+          <div className="ub-pct">
+            {p}% · {t.done} of {MODULES.length} modules
+          </div>
         </span>
-        <span className="ub-chev" aria-hidden="true">›</span>
+        <span className="ub-chev" aria-hidden="true">
+          ›
+        </span>
       </button>
       {open && (
         <div className="ub-detail">
@@ -124,15 +207,23 @@ function TraineeRow({ t, open, onToggle }: { t: Trainee; open: boolean; onToggle
             <h3>Modules</h3>
             <ul>
               {MODULES.map((m, k) => (
-                <li key={m} className={k < t.done ? "y" : "n"}>{m}</li>
+                <li key={m} className={k < t.done ? "y" : "n"}>
+                  {m}
+                </li>
               ))}
             </ul>
           </div>
           <div>
             <h3>Latest activity</h3>
-            <ul><li className="y">{t.last} ({t.when.toLowerCase()})</li></ul>
+            <ul>
+              <li className="y">
+                {t.last} ({t.when.toLowerCase()})
+              </li>
+            </ul>
             <h3 style={{ marginTop: 14 }}>Track</h3>
-            <ul><li>{t.track}</li></ul>
+            <ul>
+              <li>{t.track}</li>
+            </ul>
           </div>
         </div>
       )}
@@ -149,18 +240,24 @@ function Roster() {
   const sort: SortKey = sortParam && sortParam in SORTERS ? sortParam : "name";
   const openId = Number(params.get("open")) || null;
 
-  const tracks = useMemo(() => [ALL, ...Array.from(new Set(TRAINEES.map((t) => t.track)))], []);
+  const tracks = useMemo(
+    () => [ALL, ...Array.from(new Set(TRAINEES.map((t) => t.track)))],
+    [],
+  );
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return TRAINEES
-      .filter((t) => t.name.toLowerCase().includes(term) && (track === ALL || t.track === track))
-      .sort(SORTERS[sort]);
+    return TRAINEES.filter(
+      (t) =>
+        t.name.toLowerCase().includes(term) &&
+        (track === ALL || t.track === track),
+    ).sort(SORTERS[sort]);
   }, [q, track, sort]);
 
   const update = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
-    if (!value || value === ALL || (key === "sort" && value === "name")) next.delete(key);
+    if (!value || value === ALL || (key === "sort" && value === "name"))
+      next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true, preventScrollReset: true });
   };
@@ -168,14 +265,31 @@ function Roster() {
   return (
     <section id="roster" aria-labelledby="ub-s2">
       <h2 id="ub-s2">Trainees</h2>
-      <p className="ub-sub">Select a trainee to see completed modules and recent activity.</p>
+      <p className="ub-sub">
+        Select a trainee to see completed modules and recent activity.
+      </p>
       <div className="ub-tools">
-        <input type="search" placeholder="Search by name" aria-label="Search trainees"
-               value={q} onChange={(e) => update("q", e.target.value)} />
-        <select aria-label="Filter by track" value={track} onChange={(e) => update("track", e.target.value)}>
-          {tracks.map((t) => <option key={t}>{t}</option>)}
+        <input
+          type="search"
+          placeholder="Search by name"
+          aria-label="Search trainees"
+          value={q}
+          onChange={(e) => update("q", e.target.value)}
+        />
+        <select
+          aria-label="Filter by track"
+          value={track}
+          onChange={(e) => update("track", e.target.value)}
+        >
+          {tracks.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
         </select>
-        <select aria-label="Sort trainees" value={sort} onChange={(e) => update("sort", e.target.value)}>
+        <select
+          aria-label="Sort trainees"
+          value={sort}
+          onChange={(e) => update("sort", e.target.value)}
+        >
           <option value="name">Sort by name</option>
           <option value="prog">Sort by progress</option>
           <option value="att">Sort by attendance</option>
@@ -183,14 +297,18 @@ function Roster() {
       </div>
       <div className="ub-roster">
         {rows.length === 0 ? (
-          <div className="ub-empty">No trainees match. Clear the search or choose another track.</div>
+          <div className="ub-empty">
+            No trainees match. Clear the search or choose another track.
+          </div>
         ) : (
           rows.map((t) => (
             <TraineeRow
               key={t.id}
               t={t}
               open={openId === t.id}
-              onToggle={() => update("open", openId === t.id ? null : String(t.id))}
+              onToggle={() =>
+                update("open", openId === t.id ? null : String(t.id))
+              }
             />
           ))
         )}
@@ -200,17 +318,23 @@ function Roster() {
 }
 
 function ActivityFeed() {
-  const items = [...TRAINEES].sort((a, b) => RECENCY[a.when] - RECENCY[b.when]).slice(0, 6);
+  const items = [...TRAINEES]
+    .sort((a, b) => RECENCY[a.when] - RECENCY[b.when])
+    .slice(0, 6);
   return (
     <section id="activity" aria-labelledby="ub-s3">
       <h2 id="ub-s3">Latest bootcamp activity</h2>
-      <p className="ub-sub">The most recent submissions, sessions and assessments.</p>
+      <p className="ub-sub">
+        The most recent submissions, sessions and assessments.
+      </p>
       <ul className="ub-feed">
         {items.map((t) => (
           <li key={t.id}>
             <time>{t.when}</time>
             <div>
-              <b>{t.name}</b><span className="ub-tag">{t.track}</span><br />
+              <b>{t.name}</b>
+              <span className="ub-tag">{t.track}</span>
+              <br />
               <span className="ub-muted">{t.last}</span>
             </div>
           </li>
@@ -228,16 +352,31 @@ export function Welcome() {
       <header className="ub-hero">
         <div className="ub-wrap">
           <h1>Union Bank Trainee Bootcamp</h1>
-          <p>Follow your cohort’s progress, see who is active this week, and check your own modules and attendance in one place.</p>
+          <p>
+            Follow your cohort’s progress, see who is active this week, and
+            check your own modules and attendance in one place.
+          </p>
           <div className="ub-meta">
-            <span>Cohort <b>{COHORT.name}</b></span>
-            <span>Location <b>{COHORT.location}</b></span>
-            <span>Duration <b>{MODULES.length} weeks</b></span>
-            <span>Version <b>{VERSION}</b></span>
+            <span>
+              Cohort <b>{COHORT.name}</b>
+            </span>
+            <span>
+              Location <b>{COHORT.location}</b>
+            </span>
+            <span>
+              Duration <b>{MODULES.length} weeks</b>
+            </span>
+            <span>
+              Version <b>{VERSION}</b>
+            </span>
           </div>
           <div className="ub-btns">
-            <a className="ub-btn" href="#roster">Find a trainee</a>
-            <a className="ub-btn alt" href="#activity">See latest activity</a>
+            <a className="ub-btn" href="#roster">
+              Find a trainee
+            </a>
+            <a className="ub-btn alt" href="#activity">
+              See latest activity
+            </a>
           </div>
           <WeekTimeline />
         </div>
@@ -255,7 +394,8 @@ export function Welcome() {
 
       <footer>
         <div className="ub-wrap">
-          Sample trainee data is shown. Replace the TRAINEES list at the top of this file with your real cohort.
+          Sample trainee data is shown. Replace the TRAINEES list at the top of
+          this file with your real cohort.
         </div>
       </footer>
     </div>
